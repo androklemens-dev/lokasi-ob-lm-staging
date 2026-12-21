@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --brand: #ee4d2d;
+      --brand-dark: #c93b1f;
+      --bg: #f5f5f5;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+    .topbar {
+      background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-left { display: flex; align-items: center; gap: 14px; }
+    .logo-pill {
+      background: #fff;
+      color: var(--brand);
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+    .title-group h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .title-group p { margin: 2px 0 0; font-size: 12px; opacity: 0.92; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .update-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .btn-refresh {
+      background: #fff;
+      color: var(--brand);
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .container { max-width: 1360px; margin: 18px auto; padding: 0 18px; }
+    .filter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .search-wrap { position: relative; margin-bottom: 14px; }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--brand); }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .btn-reset {
+      background: #fff5f3;
+      color: var(--brand);
+      border: 1px solid #f7c5bb;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 2px 10px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meta-row strong { color: var(--brand); }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: auto;
+      max-height: 70vh;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--brand);
+      color: #fff;
+      text-align: left;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      padding: 13px 14px;
+      text-transform: uppercase;
+    }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: #fff9f7; }
+    .chip-code { display: inline-block; background: #f3f4f6; border: 1px solid #e5e7eb; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-family: monospace; }
+    .chip-station { display: inline-block; background: #fff5f3; color: var(--brand-dark); border: 1px solid #fbd0c7; padding: 4px 9px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+    .chip-dock { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 9px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+    .chip-sec { display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 9px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+    .qr-cell { display: flex; align-items: center; gap: 10px; }
+    .qr-thumb { width: 66px; height: 66px; border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; cursor: pointer; object-fit: contain; }
+    .obs-text { font-weight: 700; font-family: monospace; font-size: 12px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 14px; padding: 22px; max-width: 360px; width: 100%; text-align: center; }
+    .modal-box img { width: 250px; height: 250px; margin: 10px auto; display: block; }
+    .modal-close { margin-top: 10px; background: var(--brand); color: #fff; border: 0; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-left">
+      <div class="logo-pill">SPX EXPRESS</div>
+      <div class="title-group">
+        <h1>Lokasi OB LM Staging</h1>
+        <p>Pencarian Sort Code, Nama Hub, Station, Staging Trip, Dock &amp; Secondary</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <div id="updateBadge" class="update-pill">Update: -</div>
+      <button class="btn-refresh" onclick="loadData()">&#8635; Refresh</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="filter-card">
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input id="q" class="search-input" type="text" placeholder="Cari Nama Hub, Sort Code (mis. F-405), Station, Staging Trip, Dock, atau Secondary..." oninput="applyFilters()" />
+      </div>
+      <div class="filters">
+        <div class="filter-group"><label for="fDock">Filter Dock</label><select id="fDock" onchange="applyFilters()"><option value="">Semua Dock</option></select></div>
+        <div class="filter-group"><label for="fStation">Filter Station</label><select id="fStation" onchange="applyFilters()"><option value="">Semua Station</option></select></div>
+        <div class="filter-group"><label for="fTrip">Filter Staging Trip</label><select id="fTrip" onchange="applyFilters()"><option value="">Semua Staging Trip</option></select></div>
+        <div class="filter-group"><label for="fSecondary">Filter Secondary</label><select id="fSecondary" onchange="applyFilters()"><option value="">Semua Secondary</option></select></div>
+        <button class="btn-reset" onclick="resetFilters()">Reset Filter</button>
+      </div>
+    </section>
+    <div class="meta-row">
+      <div id="countText">Memuat data...</div>
+      <div id="sourceText">Sumber: -</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Sort Code</th><th>Nama Hub</th><th>Station</th><th>Staging Trip</th><th>Dock</th><th>Secondary</th><th>Catatan</th><th>OBS Staging &amp; QR</th></tr>
+        </thead>
+        <tbody id="tbody"><tr><td colspan="8">Memuat data dari Google Sheets...</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+  <div id="qrModal" class="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div id="modalTitle" style="font-weight:700;font-size:16px;"></div>
+      <img id="modalImg" src="" alt="QR Code OBS" />
+      <div id="modalSub" style="font-size:12px;color:#4b5563;"></div>
+      <button class="modal-close" onclick="closeModal()">Tutup</button>
+    </div>
+  </div>
+  <script>
+    let allRows = [];
+    function loadData() {
+      document.getElementById("countText").textContent = "Memuat data...";
+      google.script.run.withSuccessHandler(payload => {
+        allRows = payload.rows || [];
+        document.getElementById("updateBadge").textContent = "Update: " + (payload.updatedAt || "-");
+        document.getElementById("sourceText").textContent = "Sumber: " + (payload.sourceLabel || "-");
+        populateDropdowns(allRows);
+        applyFilters();
+      }).withFailureHandler(err => {
+        document.getElementById("tbody").innerHTML = `<tr><td colspan="8">Error: ${esc(err.message)}</td></tr>`;
+      }).getDashboardData();
+    }
+    function populateDropdowns(rows) {
+      fillSelect("fDock", uniqueSorted(rows.map(r => r.dock)), "Semua Dock");
+      fillSelect("fStation", uniqueSorted(rows.map(r => r.station)), "Semua Station");
+      fillSelect("fTrip", uniqueSorted(rows.map(r => r.stagingTrip)), "Semua Staging Trip");
+      fillSelect("fSecondary", uniqueSorted(rows.map(r => r.secondary)), "Semua Secondary");
+    }
+    function uniqueSorted(arr) {
+      return [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+    }
+    function fillSelect(id, items, defaultLabel) {
+      const el = document.getElementById(id);
+      const current = el.value;
+      el.innerHTML = `<option value="">${esc(defaultLabel)}</option>` + items.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+      if (items.includes(current)) el.value = current;
+    }
+    function resetFilters() {
+      document.getElementById("q").value = "";
+      ["fDock","fStation","fTrip","fSecondary"].forEach(id => document.getElementById(id).value = "");
+      applyFilters();
+    }
+    function applyFilters() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const dock = document.getElementById("fDock").value;
+      const station = document.getElementById("fStation").value;
+      const trip = document.getElementById("fTrip").value;
+      const secondary = document.getElementById("fSecondary").value;
+      const filtered = allRows.filter(r => {
+        if (dock && r.dock !== dock) return false;
+        if (station && r.station !== station) return false;
+        if (trip && r.stagingTrip !== trip) return false;
+        if (secondary && r.secondary !== secondary) return false;
+        if (!q) return true;
+        return [r.sortCode, r.namaHub, r.station, r.stagingTrip, r.dock, r.secondary, r.catatan, r.obsStaging].join(" ").toLowerCase().includes(q);
+      });
+      document.getElementById("countText").innerHTML = `Menampilkan <strong>${filtered.length}</strong> dari <strong>${allRows.length}</strong> data`;
+      renderTable(filtered);
+    }
+    function renderTable(rows) {
+      const tbody = document.getElementById("tbody");
+      if (!rows.length) { tbody.innerHTML = `<tr><td colspan="8">Tidak ada data yang sesuai dengan filter.</td></tr>`; return; }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="chip-code">${esc(r.sortCode)}</span></td>
+          <td><b>${esc(r.namaHub)}</b></td>
+          <td>${r.station ? `<span class="chip-station">${esc(r.station)}</span>` : "-"}</td>
+          <td><b>${esc(r.stagingTrip || "-")}</b></td>
+          <td>${r.dock ? `<span class="chip-dock">${esc(r.dock)}</span>` : "-"}</td>
+          <td>${r.secondary ? `<span class="chip-sec">${esc(r.secondary)}</span>` : "-"}</td>
+          <td>${esc(r.catatan || "-")}</td>
+          <td><div class="qr-cell">${r.qrUrl ? `<img class="qr-thumb" src="${esc(r.qrUrl)}" alt="QR ${esc(r.obsStaging)}" onclick="openModal('${escJs(r.obsStaging)}','${escJs(r.sortCode + ' - ' + r.namaHub)}','${escJs(r.qrUrl)}')" />` : `<span>-</span>`}<span class="obs-text">${esc(r.obsStaging || "-")}</span></div></td>
+        </tr>`).join("");
+    }
+    function openModal(obs, title, url) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalImg").src = url;
+      document.getElementById("modalSub").textContent = "OBS STAGING: " + obs;
+      document.getElementById("qrModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("qrModal").classList.remove("open"); }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+    function escJs(s) { return String(s || "").replace(/\/g, "\\").replace(/'/g, "\'"); }
+    loadData();
+  </script>
+</body>
+</html>
